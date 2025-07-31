@@ -1,0 +1,389 @@
+{
+  "namespace": "my.stationery",
+  "definitions": {
+    "my.stationery.StationeryHeader": {
+      "kind": "entity",
+      "elements": {
+        "ID": {
+          "key": true,
+          "type": "cds.UUID"
+        },
+        "Title": {
+          "type": "cds.String",
+          "length": 100
+        },
+        "CreatedAt": {
+          "@cds.on.insert": {
+            "=": "$now"
+          },
+          "type": "cds.Timestamp"
+        },
+        "TotalAmount": {
+          "type": "cds.Decimal",
+          "precision": 10,
+          "scale": 2
+        },
+        "GstAmount": {
+          "type": "cds.Decimal",
+          "precision": 10,
+          "scale": 2
+        },
+        "BoostApplicable": {
+          "type": "cds.Boolean"
+        },
+        "Items": {
+          "type": "cds.Composition",
+          "cardinality": {
+            "max": "*"
+          },
+          "target": "my.stationery.StationeryItem",
+          "on": [
+            {
+              "ref": [
+                "Items",
+                "header"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "$self"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "my.stationery.StationeryItem": {
+      "kind": "entity",
+      "elements": {
+        "ID": {
+          "key": true,
+          "type": "cds.UUID"
+        },
+        "Description": {
+          "type": "cds.String",
+          "length": 200
+        },
+        "Quantity": {
+          "type": "cds.Integer"
+        },
+        "Amount": {
+          "type": "cds.Decimal",
+          "precision": 10,
+          "scale": 2
+        },
+        "header": {
+          "type": "cds.Association",
+          "target": "my.stationery.StationeryHeader",
+          "keys": [
+            {
+              "ref": [
+                "ID"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "StationeryService": {
+      "@source": "srv/schema.cds",
+      "kind": "service"
+    },
+    "StationeryService.StationeryHeader": {
+      "kind": "entity",
+      "@odata.draft.enabled": true,
+      "@UI.FieldGroup#GeneratedGroup.$Type": "UI.FieldGroupType",
+      "@UI.FieldGroup#GeneratedGroup.Data": [
+        {
+          "$Type": "UI.DataField",
+          "Label": "Title",
+          "Value": {
+            "=": "Title"
+          }
+        },
+        {
+          "$Type": "UI.DataField",
+          "Label": "CreatedAt",
+          "Value": {
+            "=": "CreatedAt"
+          }
+        },
+        {
+          "$Type": "UI.DataField",
+          "Label": "TotalAmount",
+          "Value": {
+            "=": "TotalAmount"
+          }
+        }
+      ],
+      "@UI.Facets": [
+        {
+          "$Type": "UI.ReferenceFacet",
+          "ID": "GeneratedFacet1",
+          "Label": "General Information",
+          "Target": "@UI.FieldGroup#GeneratedGroup"
+        },
+        {
+          "$Type": "UI.ReferenceFacet",
+          "Label": "Item Details",
+          "ID": "ItemDetails",
+          "Target": "Items/@UI.LineItem#ItemDetails"
+        }
+      ],
+      "@UI.LineItem": [
+        {
+          "$Type": "UI.DataField",
+          "Value": {
+            "=": "ID"
+          },
+          "Label": "ID"
+        },
+        {
+          "$Type": "UI.DataField",
+          "Label": "Title",
+          "Value": {
+            "=": "Title"
+          }
+        },
+        {
+          "$Type": "UI.DataField",
+          "Label": "CreatedAt",
+          "Value": {
+            "=": "CreatedAt"
+          }
+        },
+        {
+          "$Type": "UI.DataField",
+          "Label": "TotalAmount",
+          "Value": {
+            "=": "TotalAmount"
+          }
+        },
+        {
+          "$Type": "UI.DataField",
+          "Label": "GstAmount",
+          "Value": {
+            "=": "GstAmount"
+          }
+        },
+        {
+          "$Type": "UI.DataField",
+          "Label": "BoostApplicable",
+          "Value": {
+            "=": "BoostApplicable"
+          }
+        },
+        {
+          "$Type": "UI.DataFieldForAction",
+          "Action": "StationeryService.boost",
+          "Label": "Boost"
+        }
+      ],
+      "projection": {
+        "from": {
+          "ref": [
+            "my.stationery.StationeryHeader"
+          ]
+        }
+      },
+      "elements": {
+        "ID": {
+          "@Common.ValueList.$Type": "Common.ValueListType",
+          "@Common.ValueList.CollectionPath": "StationeryHeader",
+          "@Common.ValueList.Parameters": [
+            {
+              "$Type": "Common.ValueListParameterInOut",
+              "LocalDataProperty": {
+                "=": "ID"
+              },
+              "ValueListProperty": "ID"
+            }
+          ],
+          "@Common.ValueList.Label": "ID",
+          "@Common.ValueListWithFixedValues": true,
+          "key": true,
+          "type": "cds.UUID"
+        },
+        "Title": {
+          "type": "cds.String",
+          "length": 100
+        },
+        "CreatedAt": {
+          "@cds.on.insert": {
+            "=": "$now"
+          },
+          "type": "cds.Timestamp"
+        },
+        "TotalAmount": {
+          "@Common.FieldControl": {
+            "#": "ReadOnly"
+          },
+          "type": "cds.Decimal",
+          "precision": 10,
+          "scale": 2
+        },
+        "GstAmount": {
+          "type": "cds.Decimal",
+          "precision": 10,
+          "scale": 2
+        },
+        "BoostApplicable": {
+          "type": "cds.Boolean"
+        },
+        "Items": {
+          "type": "cds.Composition",
+          "cardinality": {
+            "max": "*"
+          },
+          "target": "StationeryService.StationeryItem",
+          "on": [
+            {
+              "ref": [
+                "Items",
+                "header"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "$self"
+              ]
+            }
+          ]
+        }
+      },
+      "actions": {
+        "boost": {
+          "kind": "action",
+          "@Core.OperationAvailable.$edmJson.$Gt": [
+            {
+              "$Path": "TotalAmount"
+            },
+            0
+          ],
+          "returns": {
+            "type": "StationeryService.StationeryHeader"
+          }
+        }
+      }
+    },
+    "StationeryService.StationeryItem": {
+      "kind": "entity",
+      "@UI.LineItem#ItemDetails": [
+        {
+          "$Type": "UI.DataField",
+          "Value": {
+            "=": "ID"
+          },
+          "Label": "ID"
+        },
+        {
+          "$Type": "UI.DataField",
+          "Value": {
+            "=": "Description"
+          },
+          "Label": "Description"
+        },
+        {
+          "$Type": "UI.DataField",
+          "Value": {
+            "=": "Quantity"
+          },
+          "Label": "Quantity"
+        },
+        {
+          "$Type": "UI.DataField",
+          "Value": {
+            "=": "Amount"
+          },
+          "Label": "Amount"
+        }
+      ],
+      "projection": {
+        "from": {
+          "ref": [
+            "my.stationery.StationeryItem"
+          ]
+        }
+      },
+      "elements": {
+        "ID": {
+          "key": true,
+          "type": "cds.UUID"
+        },
+        "Description": {
+          "type": "cds.String",
+          "length": 200
+        },
+        "Quantity": {
+          "type": "cds.Integer"
+        },
+        "Amount": {
+          "type": "cds.Decimal",
+          "precision": 10,
+          "scale": 2
+        },
+        "header": {
+          "type": "cds.Association",
+          "target": "StationeryService.StationeryHeader",
+          "keys": [
+            {
+              "ref": [
+                "ID"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "cds.outbox.Messages": {
+      "kind": "entity",
+      "elements": {
+        "ID": {
+          "key": true,
+          "type": "cds.UUID"
+        },
+        "timestamp": {
+          "type": "cds.Timestamp"
+        },
+        "target": {
+          "type": "cds.String"
+        },
+        "msg": {
+          "type": "cds.LargeString"
+        },
+        "attempts": {
+          "type": "cds.Integer",
+          "default": {
+            "val": 0
+          }
+        },
+        "partition": {
+          "type": "cds.Integer",
+          "default": {
+            "val": 0
+          }
+        },
+        "lastError": {
+          "type": "cds.LargeString"
+        },
+        "lastAttemptTimestamp": {
+          "@cds.on.update": {
+            "=": "$now"
+          },
+          "type": "cds.Timestamp"
+        },
+        "status": {
+          "type": "cds.String",
+          "length": 23
+        }
+      }
+    }
+  },
+  "meta": {
+    "creator": "CDS Compiler v6.1.0",
+    "flavor": "inferred"
+  },
+  "$version": "2.0"
+}

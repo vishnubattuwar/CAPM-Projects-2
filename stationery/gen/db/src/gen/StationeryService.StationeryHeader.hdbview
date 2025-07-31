@@ -1,0 +1,8 @@
+VIEW StationeryService_StationeryHeader AS SELECT
+  StationeryHeader_0.ID,
+  StationeryHeader_0.Title,
+  StationeryHeader_0.CreatedAt,
+  StationeryHeader_0.TotalAmount,
+  StationeryHeader_0.GstAmount,
+  StationeryHeader_0.BoostApplicable
+FROM my_stationery_StationeryHeader AS StationeryHeader_0

@@ -1,0 +1,8 @@
+COLUMN TABLE my_stationery_StationeryItem (
+  ID NVARCHAR(36) NOT NULL,
+  Description NVARCHAR(200),
+  Quantity INTEGER,
+  Amount DECIMAL(10, 2),
+  header_ID NVARCHAR(36),
+  PRIMARY KEY(ID)
+)

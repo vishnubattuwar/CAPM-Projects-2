@@ -1,0 +1,13 @@
+COLUMN TABLE StationeryService_StationeryHeader_drafts (
+  ID NVARCHAR(36) NOT NULL,
+  Title NVARCHAR(100) NULL,
+  CreatedAt TIMESTAMP NULL,
+  TotalAmount DECIMAL(10, 2) NULL,
+  GstAmount DECIMAL(10, 2) NULL,
+  BoostApplicable BOOLEAN NULL,
+  IsActiveEntity BOOLEAN,
+  HasActiveEntity BOOLEAN,
+  HasDraftEntity BOOLEAN,
+  DraftAdministrativeData_DraftUUID NVARCHAR(36) NOT NULL,
+  PRIMARY KEY(ID)
+)

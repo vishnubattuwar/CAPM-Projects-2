@@ -1,0 +1,36 @@
+Starting CAP Project Generator...
+Using @sap/cds-dk [9.1.1] from [/extbin/globals/pnpm/5/.pnpm/@sap+cds-dk@9.1.1_@eslint+js@9.32.0/node_modules/@sap/cds-dk]
+Using @sap/generator-cap-project [2.0.2] from [/extbin/globals/pnpm/5/.pnpm/@sap+generator-cap-project@2.0.2_encoding@0.1.13_mem-fs@2.1.0_yeoman-environment@3.19.3/node_modules/@sap/generator-cap-project]
+Using root path [/home/user/projects]
+
+Creating project with hana, mta, nodejs
+Done creating project stationery
+
+
+
+find samples on https://github.com/SAP-samples/cloud-cap-samples
+learn about next steps at https://cap.cloud.sap
+
+run npm update --package-lock-only to freeze dependencies
+
+Installing dependencies...
+rejected promise not handled within 1 second: Error: No API endpoint set. Use 'cf login' or 'cf api' to target an endpoint.
+
+stack trace: Error: No API endpoint set. Use 'cf login' or 'cf api' to target an endpoint.
+
+	at execQuery (/extbin/local/openvscode-server/extensions/hana-database-explorer-1.32.1-bas/dist/extension.js:3519:15)
+	at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+	at async cfGetAuthToken (/extbin/local/openvscode-server/extensions/hana-database-explorer-1.32.1-bas/dist/extension.js:3872:12)
+	at async Object.cfGetTarget (/extbin/local/openvscode-server/extensions/hana-database-explorer-1.32.1-bas/dist/extension.js:3877:9)
+	at async onConfigFileChange (/extbin/local/openvscode-server/extensions/hana-database-explorer-1.32.1-bas/dist/extension.js:121050:24)
+rejected promise not handled within 1 second: Error: No API endpoint set. Use 'cf login' or 'cf api' to target an endpoint.
+
+stack trace: Error: No API endpoint set. Use 'cf login' or 'cf api' to target an endpoint.
+
+	at execQuery (/extbin/local/openvscode-server/extensions/hana-database-explorer-1.32.1-bas/dist/extension.js:3519:15)
+	at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+	at async cfGetAuthToken (/extbin/local/openvscode-server/extensions/hana-database-explorer-1.32.1-bas/dist/extension.js:3872:12)
+	at async Object.cfGetTarget (/extbin/local/openvscode-server/extensions/hana-database-explorer-1.32.1-bas/dist/extension.js:3877:9)
+	at async onConfigFileChange (/extbin/local/openvscode-server/extensions/hana-database-explorer-1.32.1-bas/dist/extension.js:121050:24)
+
+Finished installing dependencies... project is ready to use.

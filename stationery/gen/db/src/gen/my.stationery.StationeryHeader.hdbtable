@@ -1,0 +1,9 @@
+COLUMN TABLE my_stationery_StationeryHeader (
+  ID NVARCHAR(36) NOT NULL,
+  Title NVARCHAR(100),
+  CreatedAt TIMESTAMP,
+  TotalAmount DECIMAL(10, 2),
+  GstAmount DECIMAL(10, 2),
+  BoostApplicable BOOLEAN,
+  PRIMARY KEY(ID)
+)

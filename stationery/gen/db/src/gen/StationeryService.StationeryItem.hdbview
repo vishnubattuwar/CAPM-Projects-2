@@ -1,0 +1,7 @@
+VIEW StationeryService_StationeryItem AS SELECT
+  StationeryItem_0.ID,
+  StationeryItem_0.Description,
+  StationeryItem_0.Quantity,
+  StationeryItem_0.Amount,
+  StationeryItem_0.header_ID
+FROM my_stationery_StationeryItem AS StationeryItem_0
