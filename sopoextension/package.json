@@ -1,0 +1,52 @@
+{
+  "name": "sopoextension",
+  "version": "1.0.0",
+  "description": "A simple CAP project.",
+  "repository": "<Add your repository here>",
+  "license": "UNLICENSED",
+  "private": true,
+  "dependencies": {
+    "@cap-js/attachments": "^2.2.0",
+    "@cap-js/hana": "^2",
+    "@sap-cloud-sdk/connectivity": "^3",
+    "@sap-cloud-sdk/http-client": "^3.26.4",
+    "@sap-cloud-sdk/resilience": "^3",
+    "@sap/cds": "^9",
+    "dotenv": "^17.2.1",
+    "express": "^4"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@cap-js/cds-types": "^0.13.0",
+    "@cap-js/sqlite": "^2",
+    "@sap/cds-dk": ">=8",
+    "mbt": "^1.2.29",
+    "rimraf": "^5.0.5"
+  },
+  "scripts": {
+    "start": "cds-serve",
+    "watch-sopo": "cds watch --open sopo/webapp/index.html?sap-ui-xx-viewCache=false",
+    "undeploy": "cf undeploy sopoextension --delete-services --delete-service-keys --delete-service-brokers",
+    "build": "rimraf resources mta_archives && mbt build --mtar archive",
+    "deploy": "cf deploy mta_archives/archive.mtar --retries 1",
+    "watch-project1": "cds watch --open project1/webapp/index.html?sap-ui-xx-viewCache=false"
+  },
+  "cds": {
+    "requires": {
+      "SO": {
+        "kind": "odata-v2",
+        "model": "srv/external/SO"
+      },
+      "PO": {
+        "kind": "odata-v2",
+        "model": "srv/external/PO"
+      }
+    }
+  },
+  "sapux": [
+    "app/sopo",
+    "app/project1"
+  ]
+}

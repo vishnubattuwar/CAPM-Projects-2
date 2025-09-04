@@ -1,0 +1,6 @@
+
+# auto generated wildcard
+salesorder/.env
+# auto generated wildcard
+salesorder/db/.env
+node_modules

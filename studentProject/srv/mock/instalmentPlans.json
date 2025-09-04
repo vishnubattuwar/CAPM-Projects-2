@@ -1,0 +1,23 @@
+[
+  {
+    "planId": "P1",
+    "planType": "Tuition",
+    "description": "Monthly tuition instalments",
+    "numOfPayments": 12,
+    "frequency": "Monthly"
+  },
+  {
+    "planId": "P2",
+    "planType": "Tuition",
+    "description": "Quarterly tuition instalments",
+    "numOfPayments": 4,
+    "frequency": "Quarterly"
+  },
+  {
+    "planId": "P3",
+    "planType": "Accommodation",
+    "description": "Monthly accommodation instalments",
+    "numOfPayments": 12,
+    "frequency": "Monthly"
+  }
+]

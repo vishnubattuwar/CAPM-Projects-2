@@ -1,0 +1,19 @@
+{
+    "welcomeFile": "/index.html",
+    "authenticationMethod": "none",
+    "routes": [
+      {
+        "source": "^/stationery/(.*)$",
+        "target": "$1",
+        "service": "html5-apps-repo-rt",
+        "endpoint": "app-host",
+        "authenticationType": "none"
+      },
+      {
+        "source": "^/catalog/(.*)$",
+        "target": "$1",
+        "service": "srv-api",
+        "authenticationType": "none"
+      }
+    ]
+  }  

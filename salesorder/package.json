@@ -39,8 +39,12 @@
       "deploy-format": "hdbtable"
     },
     "requires": {
+      "db": {
+        "kind": "hana"
+      },
       "SO": {
         "kind": "odata-v2",
+        
         "model": "srv/external/SO"
       }
     }

@@ -63,6 +63,10 @@ annotate service.Header with @(
             Label : 'Discount',
         },
     ],
+    UI.HeaderInfo : {
+        TypeName : '',
+        TypeNamePlural : '',
+    },
 );
 
 annotate service.Header with {
@@ -107,6 +111,11 @@ annotate service.Item with @(
             $Type : 'UI.DataField',
             Value : Material,
             Label : 'Material',
+        },
+        {
+            $Type : 'UI.DataField',
+            Value : RequestedQuantity,
+            Label : 'RequestedQuantity',
         },
     ]
 );

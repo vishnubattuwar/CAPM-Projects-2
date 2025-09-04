@@ -1,0 +1,35 @@
+[
+  {
+    "studentId": "S1001",
+    "firstName": "John",
+    "lastName": "Doe",
+    "dob": "2001-04-12",
+    "academicYear": "2024",
+    "tuitionFee": 12000.00,
+    "accommodationFee": 5000.00,
+    "cohortCode": "C1",
+    "residenceCode": "R1"
+  },
+  {
+    "studentId": "S1002",
+    "firstName": "Jane",
+    "lastName": "Smith",
+    "dob": "2000-11-22",
+    "academicYear": "2024",
+    "tuitionFee": 10000.00,
+    "accommodationFee": 4500.00,
+    "cohortCode": "C2",
+    "residenceCode": "R2"
+  },
+  {
+    "studentId": "S1003",
+    "firstName": "Michael",
+    "lastName": "Brown",
+    "dob": "2002-07-15",
+    "academicYear": "2024",
+    "tuitionFee": 9500.00,
+    "accommodationFee": 4200.00,
+    "cohortCode": "C3",
+    "residenceCode": "R3"
+  }
+]

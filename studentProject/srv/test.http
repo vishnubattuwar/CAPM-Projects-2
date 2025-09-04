@@ -1,0 +1,58 @@
+POST http://localhost:4004/odata/v4/student/Students
+Content-Type: application/json
+
+{
+    "studentId": "S1003",
+    "firstName": "Michael",
+    "lastName": "Brown",
+    "dob": "2002-07-15",
+    "academicYear": "2024",
+    "tuitionFee": 9500,
+    "accommodationFee": 4200,
+    "cohortCode": "C3",
+    "residenceCode": "R3"
+  }
+
+###
+GET http://localhost:4004/odata/v4/Student/Students
+
+###
+POST http://localhost:4004/odata/v4/Student/validateTuitionStudent
+Content-Type: application/json
+
+{
+  "studentId": "S1001",
+  "dob": "2001-04-12",
+  "academicYear": "2024"
+}
+
+###
+GET http://localhost:4004/odata/v4/student/InstalmentPlans
+
+###
+POST http://localhost:4004/odata/v4/student/chooseTuitionPlan
+Content-Type: application/json
+
+{
+  "studentId": "S1001",
+  "planId": "P1"
+}
+
+###
+GET http://localhost:4004/odata/v4/student/FeeStage
+
+###
+POST http://localhost:4004/odata/v4/student/updateDirectDebit
+Content-Type: application/json
+
+{
+  "studentId": "S1001",
+  "accountNumber": "12345678",
+  "sortCode": "11-22-33"
+}
+
+###
+GET http://localhost:4004/odata/v4/student/FeeStage
+
+###
+GET http://localhost:4004/odata/v4/student/Students?$expand=stages

@@ -17,6 +17,7 @@ modules:
       instances: 1
     build-parameters:
       builder: npm-ci
+
   - name: stationery-db-deployer
     type: hdb
     path: gen/db
@@ -24,6 +25,7 @@ modules:
       - name: stationery
     parameters:
       buildpack: nodejs_buildpack
+
   - name: stationery-app-content
     type: com.sap.application.content
     path: .
@@ -38,6 +40,7 @@ modules:
             - nsstationery.zip
           name: nsstationery
           target-path: resources/
+
   - name: nsstationery
     type: html5
     path: app/stationery
@@ -47,20 +50,49 @@ modules:
       commands:
         - npm install
         - npm run build:cf
-      supported-platforms:
-        []
+      supported-platforms: []
+    provides:
+      - name: nsstationery-url
+        properties:
+          url: ${default-url}
+
+  - name: approuter
+    type: nodejs
+    path: approuter
+    parameters:
+      disk-quota: 256M
+      memory: 256M
+    requires:
+      - name: stationery-html5-repo-runtime
+      - name: stationery-destination-service
+      - name: srv-api
+    provides:
+      - name: approuter-api
+        properties:
+          url: ${default-url}
+    build-parameters:
+      builder: npm
+
 resources:
   - name: stationery
     type: com.sap.xs.hdi-container
     parameters:
       service: hana
       service-plan: hdi-shared
+
   - name: stationery-repo-host
     type: org.cloudfoundry.managed-service
     parameters:
       service: html5-apps-repo
       service-name: stationery-html5-service
       service-plan: app-host
+
+  - name: stationery-html5-repo-runtime
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: html5-apps-repo
+      service-plan: app-runtime
+
   - name: stationery-destination-service
     type: org.cloudfoundry.managed-service
     parameters:
@@ -79,9 +111,11 @@ resources:
       service: destination
       service-name: stationery-destination-service
       service-plan: lite
+
 parameters:
   deploy_mode: html5-repo
   enable-parallel-deployments: true
+
 build-parameters:
   before-all:
     - builder: custom

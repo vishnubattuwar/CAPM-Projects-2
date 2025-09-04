@@ -71,11 +71,20 @@ module.exports = cds.service.impl(async function (srv) {
 
       const items = itemRes.data.d?.results || [];
 
+      function parseODataDate(odataDateStr) {
+        const match = /\/Date\((\d+)\)\//.exec(odataDateStr);
+        if (match) {
+          const date = new Date(parseInt(match[1], 10));
+          return date.toISOString().split('T')[0]; // returns YYYY-MM-DD
+        }
+        return null;
+      }
+
       // Attach items to req.data.Items
       req.data.Items = items.map(item => ({
         ID: cds.utils.uuid(),
         SalesOrderItem: item.SalesOrderItem,
-        PricingDate: item.PricingDate,
+        PricingDate: parseODataDate(item.PricingDate),
         NetAmount: item.NetAmount,
         Material: item.Material,
         RequestedQuantity: item.RequestedQuantity
